@@ -6,4 +6,5 @@
 - Add a gotcha only when a real run broke on it. State the rule, not the story.
 - Plain words. No em dashes, no en dashes, no semicolons as sentence joiners.
 - Bump metadata.version: patch for wording, minor for new guidance, major for changed stages.
-- Before finishing, run the skill-forge validator on this folder.
+- Before finishing, check that every linked file exists, the description is under 1,024 characters and SKILL.md is under
+  500 lines.

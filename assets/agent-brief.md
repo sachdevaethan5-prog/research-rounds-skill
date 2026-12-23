@@ -11,9 +11,11 @@ YOUR TOPIC: <topic>. Cover:
 - End with <the template, rubric, table or verdict this file must produce>.
 
 METHOD:
-- Round 1: broad survey. Rounds 2 to 5: each round checks the previous round's claims at a primary source (official
-  page, docs, filings, the author's own post, verified data), goes deeper, and looks for evidence against. Label each
-  round in the file.
+- Work in labeled rounds, five at most. Round 1: broad survey. Each later round checks the previous round's claims at a
+  primary source (official page, docs, filings, the author's own post, verified data), goes deeper, and looks for
+  evidence against.
+- Stop as soon as every question above has an answer checked at a primary source and the last round changed nothing. Don't
+  re-check facts you already confirmed.
 - A URL and a date for every fact. (U) for anything seen only at a secondary source. Self-reported numbers labeled.
   Vendor content selling a fix labeled biased. Never invent a quote or a number. Every quote has a permalink.
 - Real user voice first. Code themes and count them, with short quotes.
@@ -24,4 +26,4 @@ METHOD:
 - Style: plain and short, no hype.
 
 OUTPUT: write only <path>. Start with a "Headline" of 3 to 6 lines, then the rounds, then <the deliverable>, then a
-"Not verified" list. Final message: the headline and the path, under 200 words.
+"Not verified" list. Final message: only the headline and the path. The file holds the rest.

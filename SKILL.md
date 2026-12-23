@@ -1,9 +1,9 @@
 ---
 name: "research-rounds"
-description: "Use when a question needs deep, verified research before a decision: researching a market, product idea, competitor set, technology choice, regulation or any topic where the user asks for extensive, thorough or expert-level research, many rounds, or research agents. Runs parallel topic agents through five checked rounds each, audits the results, sends follow-up waves for gaps, red-teams the leading answer, and writes one synthesis with every claim sourced."
+description: "Use when a question needs deep, verified research before a decision: researching a market, product idea, competitor set, technology choice, regulation or any topic where the user asks for extensive, thorough or expert-level research, many rounds, or research agents. Runs parallel topic agents in checked rounds, audits the results, sends follow-up waves for gaps, red-teams the leading answer, and writes one synthesis with every claim sourced."
 metadata:
   author: "Ethan Sachdeva"
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Research Rounds
@@ -14,7 +14,7 @@ Research that a decision can rest on. Breadth comes from parallel topic agents, 
 
 1. **Owner constraints first.** Before any agent starts, ask the owner what bounds the answer: hours, budget, deadline, what is off limits, what they already know or rule out. Constraints learned late force whole waves to be redone.
 2. **Split by topic.** One agent per topic, each writing exactly one file in a research folder and nothing else. Topics must not overlap. List what the other agents cover inside each brief so no one duplicates. Add one "live test" agent that does a real first pass of the actual job, so the method meets real data early.
-3. **Wave 1, five rounds per agent.** Round 1 surveys broadly. Rounds 2 to 5 each check the previous round's claims at a primary source, go deeper, and look for evidence against. Brief every agent with the [agent brief](assets/agent-brief.md).
+3. **Wave 1, up to five rounds per agent.** Round 1 surveys broadly. Each later round checks the previous round's claims at a primary source, goes deeper, and looks for evidence against. An agent stops once every question has an answer checked at a primary source and the last round changed nothing, or after round five. Current models keep searching past that point unless told where to stop. Brief every agent with the [agent brief](assets/agent-brief.md).
 4. **Audit.** One agent reads every file and writes contradictions (settled at the primary source where possible), the most decision-relevant unverified claims, gaps an expert would notice, counter-evidence against the leading options, and the next wave's briefs. Use the [audit brief](assets/audit-brief.md).
 5. **Follow-up waves.** Run the audit's briefs. Re-audit. Stop when an audit pass finds nothing that would change the decision.
 6. **Finalists and deep dives.** Narrow to two to four options. Give each its own agents (for example evidence of the need, and a teardown of existing players), all briefed with the owner's constraints in one shared brief file.
@@ -30,8 +30,9 @@ more than this work needs.
 - **Haiku:** narrow lookups and bulk collection, such as pulling many pages or listing prices.
 - **Main session:** splitting the topics, checking any finding that changes the plan, and the synthesis.
 
-In Claude Code that is `model: "sonnet"` or `model: "haiku"` on the Agent tool. In another harness, use its mid-size and
-small models. A model the owner names wins.
+In Claude Code that is `model: "sonnet"` or `model: "haiku"` on the Agent tool. In Codex, use Terra
+for Sonnet's jobs and Luna for Haiku's. In any other harness, use its mid-size and small models. A model the owner names
+wins.
 
 ## Evidence Rules
 
