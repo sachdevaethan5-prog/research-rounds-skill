@@ -3,7 +3,7 @@ name: "research-rounds"
 description: "Use when a question needs deep, verified research before a decision: researching a market, product idea, competitor set, technology choice, regulation or any topic where the user asks for extensive, thorough or expert-level research, many rounds, or research agents. Runs parallel topic agents through five checked rounds each, audits the results, sends follow-up waves for gaps, red-teams the leading answer, and writes one synthesis with every claim sourced."
 metadata:
   author: "Ethan Sachdeva"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Research Rounds
@@ -20,6 +20,18 @@ Research that a decision can rest on. Breadth comes from parallel topic agents, 
 6. **Finalists and deep dives.** Narrow to two to four options. Give each its own agents (for example evidence of the need, and a teardown of existing players), all briefed with the owner's constraints in one shared brief file.
 7. **Red team.** One agent per finalist argues it fails, then judges fairly. Use the [red team brief](assets/red-team-brief.md).
 8. **Synthesis.** One file in the [synthesis template](assets/synthesis-template.md) shape, then commit.
+
+## Model Per Job
+
+Set the model on every agent call. An agent with no model set inherits the main session's, which is slower and costs
+more than this work needs.
+
+- **Sonnet:** topic agents, the live test agent, the audit, deep dives and the red team.
+- **Haiku:** narrow lookups and bulk collection, such as pulling many pages or listing prices.
+- **Main session:** splitting the topics, checking any finding that changes the plan, and the synthesis.
+
+In Claude Code that is `model: "sonnet"` or `model: "haiku"` on the Agent tool. In another harness, use its mid-size and
+small models. A model the owner names wins.
 
 ## Evidence Rules
 
